@@ -287,3 +287,36 @@ grep -nE "^(#+ |Day [0-9]|Week [0-9])" FILE       the heading lines of an entry 
 sed -n '10,40p' FILE     print lines 10 to 40 add to the end of a file
 
 Next: Week 3, Day 3 (storage basics)
+
+
+## Week 3, Day 3: Storage basics (Nov 28, 2026)
+
+Hours spent: X hrs
+
+What I did:
+- Listed all attached block devices, partitions, LVM volumes, and filesystem types using `lsblk` and `lsblk -f`.
+- Traced how physical disk `/dev/sda2` (19G) builds into the `rhel` volume group and the `rhel-root` (17G) and `rhel-swap` (2G) logical volumes using `pvs`, `vgs`, and `lvs`.
+- Checked free disk space, inode usage, and mount points across filesystems with `df -h`, `df -i`, and `findmnt /`.
+- Measured folder sizes inside `/var/log` and `/var/lib/pgsql` with `sudo du -sh` and sorted the top 5 largest directories under `/var`.
+- Created a 200 MB test file using `fallocate -l 200M` to see how file allocation affects `du` and `df` free space, then cleaned it up.
+
+What worked:
+- Running `lsblk -f` clearly separated my 1 real hard disk (`sda`, 20G, formatted with `xfs`) from the virtual CD/DVD optical drive (`sr0`, 7.9G, `iso9660`).
+- Using `sudo du -sh /var/log /var/lib/pgsql` bypassed the permission restriction on PostgreSQL's data directory and showed the real disk usage.
+- Creating `bigfile` with `fallocate -l 200M` instantly reserved 200 MB on disk, which immediately showed up in both `du -sh` and `df -h /`.
+
+What was hard or went wrong:
+- Running `du -sh /var/lib/pgsql` without `sudo` failed with `Permission denied` and printed `0`; I learned that restricted directories owned by system users like `postgres` require `sudo` to measure accurately.
+- I initially wasn't sure whether `sr0` counted as a second hard drive; I learned to check the `TYPE` column (`disk` vs `rom`) so I don't confuse optical drives with hard disks.
+
+Commands I now know:
+- `lsblk` = lists all disks, partitions, and LVM volumes in a tree view
+- `lsblk -f` = shows block devices along with their filesystem types (`xfs`, `swap`, `iso9660`) and UUIDs
+- `df -h /` = checks total, used, and free space on the root filesystem in readable units
+- `df -i` = checks how many inodes (file slots) are used and free on each filesystem
+- `du -sh` = measures the total actual disk space used by a specific file or folder
+- `pvs` / `vgs` / `lvs` = shows the three LVM layers (Physical Volumes, Volume Groups, and Logical Volumes)
+- `fallocate -l 200M` = instantly creates a file of an exact size by reserving disk blocks
+- `findmnt /` = shows which device and filesystem are mounted at `/`
+
+Next: Week 3, Day 4 (mounting)
