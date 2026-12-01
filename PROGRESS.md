@@ -291,7 +291,7 @@ Next: Week 3, Day 3 (storage basics)
 
 ## Week 3, Day 3: Storage basics (Nov 28, 2026)
 
-Hours spent: X hrs
+Hours spent: 5 hrs
 
 What I did:
 - Listed all attached block devices, partitions, LVM volumes, and filesystem types using `lsblk` and `lsblk -f`.
