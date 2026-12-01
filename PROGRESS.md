@@ -320,3 +320,35 @@ Commands I now know:
 - `findmnt /` = shows which device and filesystem are mounted at `/`
 
 Next: Week 3, Day 4 (mounting)
+
+## Week 3, Day 4: Mounting (Dec 1, 2026)
+
+Hours spent: 5 hrs
+
+What I did:
+- Inspected existing mounts, filesystem types, and mount options (such as `ro` on `iso9660`) using `findmnt -t xfs,iso9660`.
+- Created a 512 MB disk image file (`practice.img`) with `fallocate`, checked its raw `data` type with `file`, formatted it with `mkfs.xfs`, and mounted it to `/mnt/practice` via a loop device.
+- Checked usable size and XFS journal overhead (`448M` usable out of `512M`) with `df -h /mnt/practice` and tested file ownership and write permissions inside the mount.
+- Built a disposable copy of `/etc/fstab` (`fstab.practice`), appended a `loop,nofail` mount entry with `>>`, and validated all six columns with `findmnt --verify`.
+- Practiced creating, formatting, mounting, inspecting, and cleanly unmounting a loop filesystem (`test.img` on `/mnt/test`).
+
+What worked:
+- Running `file practice.img` before and after `mkfs.xfs` clearly showed the file change from raw `data` to a formatted XFS filesystem with a UUID.
+- Testing on `fstab.practice` with `findmnt --verify --tab-file fstab.practice` verified my six-column mount line without risking the live `/etc/fstab` boot file.
+- Recovering a frozen `nano` session using `kill -HUP` saved my unsaved notes into `notes.txt.save` so I could restore them cleanly with `mv`.
+
+What was hard or went wrong:
+- Writing to `/mnt/practice/y.txt` as `nekuon` failed with `Permission denied` because formatting and mounting with `sudo` made `root` the owner of the mount point; I learned how to check ownership with `ls -l` and why `sudo` is needed unless ownership is changed.
+- `nano` froze while `Modified` was unsaved, and I initially tried passing commas to `kill`; I learned that `kill` separates multiple PIDs with spaces and `-HUP` safely dumps unsaved edits to a `.save` file.
+
+Commands I now know:
+- `findmnt -t xfs,iso9660` = lists mounted filesystems of specific types along with their mount points and options (like `ro` for read-only)
+- `file practice.img` = checks whether an image file is raw unformatted data or has a formatted filesystem superblock
+- `sudo mkfs.xfs practice.img` = formats an image file or partition with the XFS filesystem
+- `sudo mount -o loop practice.img /mnt/practice` = attaches an image file to an empty mount point folder using a loop device
+- `sudo umount /mnt/practice` = safely detaches a mounted filesystem from its mount point
+- `findmnt --verify --tab-file fstab.practice` = checks a test fstab file for syntax or mount errors before touching `/etc/fstab`
+- `kill -HUP PID` = gracefully closes a frozen editor process and saves unsaved changes into a `.save` recovery file
+
+Next: Week 3, Day 5 (project: map a database server)
+
