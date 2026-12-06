@@ -224,7 +224,7 @@ Next: Week 3, Day 2 (names, ports and the firewall)
 
 ## Week 3, Day 2: Names, ports and the firewall (Nov 24 2026)
 
-Hours spent: 7 hrs
+Hours spent: 6 hrs
 
 What I did:
 
@@ -351,4 +351,31 @@ Commands I now know:
 - `kill -HUP PID` = gracefully closes a frozen editor process and saves unsaved changes into a `.save` recovery file
 
 Next: Week 3, Day 5 (project: map a database server)
+
+## Week 3 complete (Day 5 done)
+
+Hours studied today: 5
+What I learned: How to deploy and verify an Apache (`httpd`) web server, configure firewall rules for HTTP traffic, understand loop devices and `/etc/fstab` `nofail` options, identify file vs. block device types in `ls -l`, and handle shell output redirection permissions (`sudo tee`).
+Commands I used: `lsblk -f`, `umount`, `mount`, `dnf config-manager`, `dnf clean all`, `dnf install -y httpd`, `rpm -q`, `rpm -qc`, `systemctl enable --now httpd`, `ss -tulpn`, `firewall-cmd`, `curl -I`, `tee`, `ls -l`, `losetup`
+What broke / confused me: Local RHEL 10 ISO repository failed with `repomd.xml` not found because `/dev/sr0` was mounted to `/mnt/cdrom` and RHEL splits repo metadata into `BaseOS` and `AppStream`; also hit `Permission denied` when using `sudo echo "x" >` due to how the shell processes redirection before `sudo`.
+How I fixed it: Unmounted `/mnt/cdrom`, remounted `/dev/sr0` to `/mnt/rhel-iso`, disabled the broken root repo, added `file:///mnt/rhel-iso/BaseOS` and `file:///mnt/rhel-iso/AppStream` with `gpgcheck=0`, and used `sudo tee` instead of `>` for root-owned file writes.
+Test scores: Day 5 Review Questions: 5/5 (100%)
+Biggest lesson: The shell executes redirection (`>`) as your current user before `sudo` ever runs—always use `| sudo tee` when writing to root-owned directories, and always verify targets with `lsblk` before running destructive commands like `mkfs.xfs`.
+
+## Week 3 summary (Days 1 to 5)
+
+| Day | Topic | Hours | Score |
+|---|---|---|---|
+| 1 | Networking basics | 3 | 6.6/7 |
+| 2 | Names, ports and the firewall | [ 6 | 4.4/7; 4/4 |
+| 3 | Storage basics | 5 | 2.9/7; 3.75/4|
+| 4 | Mounting | 5 | 5.6/7;3.4/4; 4/4|
+| 5 | Server profile project | 6 | 9/12, |
+
+Total hours for Week 3: 25 hrs
+Things I can now do: Inspect network interfaces, ports, and `firewalld` rules; partition, format (`mkfs.xfs`), and mount storage/ISOs safely using `lsblk`, `mount`, loop devices, and `/etc/fstab` (`nofail`); configure local `BaseOS`/`AppStream` DNF repositories; and deploy, enable, and test an `httpd` web server.
+Things I still need to practice: Writing `/etc/fstab` entries from memory, testing `mount -a` cleanly, and distinguishing block devices (`b`) vs. plain files (`-`) quickly under pressure.
+Open problem: None (local ISO mount and `BaseOS`/`AppStream` DNF repositories are fully working).
+Next up: Week 4
+
 
