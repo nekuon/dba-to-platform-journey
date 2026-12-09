@@ -370,7 +370,7 @@ Biggest lesson: The shell executes redirection (`>`) as your current user before
 | 2 | Names, ports and the firewall | [ 6 | 4.4/7; 4/4 |
 | 3 | Storage basics | 5 | 2.9/7; 3.75/4|
 | 4 | Mounting | 5 | 5.6/7;3.4/4; 4/4|
-| 5 | Server profile project | 6 | 9/12, |
+| 5 | Server profile project | 6 | 9/12, 3.4/4; 4/4 |
 
 Total hours for Week 3: 25 hrs
 Things I can now do: Inspect network interfaces, ports, and `firewalld` rules; partition, format (`mkfs.xfs`), and mount storage/ISOs safely using `lsblk`, `mount`, loop devices, and `/etc/fstab` (`nofail`); configure local `BaseOS`/`AppStream` DNF repositories; and deploy, enable, and test an `httpd` web server.
@@ -378,4 +378,30 @@ Things I still need to practice: Writing `/etc/fstab` entries from memory, testi
 Open problem: None (local ISO mount and `BaseOS`/`AppStream` DNF repositories are fully working).
 Next up: Week 4
 
+## Week 4, Day 1: (Dec 09 2026)
+Hours spent: 2.5
 
+What I did:
+- Built the `mini-profile.sh` Bash script to accept one label argument and print system info.
+- Added an argument check (`$#`) so the script stops if zero or multiple arguments are passed.
+- Made the script executable and tested it with different arguments.
+- [Add any other parts/exercises you did today]
+
+What worked:
+- Running `./mini-profile.sh "Server Check"` printed the label, hostname, current date, and root filesystem usage cleanly.
+- Testing the script with no arguments triggered the usage error message and exited properly.
+- making file executable chmod +x FILE
+
+What was hard or went wrong:
+- Typo errors. during lab work committed numerous error
+
+Commands I now know:
+- `#!/bin/bash` = tells Linux to run the file using the Bash shell
+- `$#` = counts how many arguments were passed to the script
+- `$1` = grabs the first argument typed after the script name
+- `$0` = the name of the script itself
+- `$(...)` = runs a command inside the parentheses and puts the result into the text
+- `exit 1` = stops the script immediately and signals an error
+- `chmod +x` = gives a script file permission to run as a program
+- `hostname` = shows the name of the machine
+- `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
