@@ -401,3 +401,4 @@ Commands I now know:
 - `chmod +x` = gives a script file permission to run as a program
 - `hostname` = shows the name of the machine
 - `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
+- Next up:
