@@ -404,5 +404,5 @@ Commands I now know:
 - `date +%F` = prints today's date in `YYYY-MM-DD` format
 - `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
 
-Score:
+Score:5/8; 7/8; 8/8
 Next: Making the script check its own arguments with `if`.
