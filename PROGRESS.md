@@ -378,28 +378,31 @@ Things I still need to practice: Writing `/etc/fstab` entries from memory, testi
 Open problem: None (local ISO mount and `BaseOS`/`AppStream` DNF repositories are fully working).
 Next up: Week 4
 
-## Week 4, Day 1: (Dec 09 2026)
+## Week 4, Day 1:
 Hours spent: 2.5
 
 What I did:
-- Built the `mini-profile.sh` Bash script to accept one label argument and print system info.
-- Made the script executable and tested it with different arguments.
+- Built the `mini-profile.sh` Bash script to accept one label argument (`$1`) and print system info.
+- Made the script executable (`chmod +x`) and tested it with a label argument.
 
 What worked:
-- Running `./mini-profile.sh "Server Check"` printed the label, hostname, current date, and root filesystem usage cleanly.
-- Testing the script with no arguments triggered the usage error message and exited properly.
-- making file executable chmod +x FILE. I initially typed chmod + mini-profile.sh
+- Running `./mini-profile.sh test` printed the label, hostname, current date, and root filesystem usage cleanly.
+- Ran it with no argument and the Label line printed blank; ran it with test and the label printed correctly.
 
 What was hard or went wrong:
-- Typo errors. during lab work committed numerous error like (i)chmod + mini-profile.sh (ii) when file was named FILE instead of hello
+- (i) Forgot the `#!/bin/bash` shebang at the top, put a space around `=` (`LABEL =$1`), used `whoami` instead of `hostname`, capitalized `Date`, and put a space in `ROOT FS`.
+- (ii) Wrote `$(ROOT_FS)` with parentheses instead of `$ROOT_FS`, causing Bash to look for a command instead of reading the variable.
+- (iii) Ran `cat ./mini-profile.sh test` by mistake (which printed the script file and gave a "No such file or directory" error for `test`) instead of running `./mini-profile.sh test` directly.
+- (iv) Ran `./mini-profile.sh` without passing an argument after it, which made the label print blank.
 
 Commands I now know:
 - `#!/bin/bash` = tells Linux to run the file using the Bash shell
 - `$1` = grabs the first argument typed after the script name
-- `$0` = the name of the script itself
 - `$(...)` = runs a command inside the parentheses and puts the result into the text
 - `chmod +x` = gives a script file permission to run as a program
 - `hostname` = shows the name of the machine
+- `date +%F` = prints today's date in `YYYY-MM-DD` format
 - `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
 
-   Next up:
+Score:
+Next: Making the script check its own arguments with `if`.
