@@ -367,7 +367,7 @@ Biggest lesson: The shell executes redirection (`>`) as your current user before
 | Day | Topic | Hours | Score |
 |---|---|---|---|
 | 1 | Networking basics | 3 | 6.6/7 |
-| 2 | Names, ports and the firewall | [ 6 | 4.4/7; 4/4 |
+| 2 | Names, ports and the firewall | 6 | 4.4/7; 4/4 |
 | 3 | Storage basics | 5 | 2.9/7; 3.75/4|
 | 4 | Mounting | 5 | 5.6/7;3.4/4; 4/4|
 | 5 | Server profile project | 6 | 9/12, 3.4/4; 4/4 |
@@ -401,4 +401,5 @@ Commands I now know:
 - `chmod +x` = gives a script file permission to run as a program
 - `hostname` = shows the name of the machine
 - `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
-- Next up:
+
+   Next up:
