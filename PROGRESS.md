@@ -383,25 +383,21 @@ Hours spent: 2.5
 
 What I did:
 - Built the `mini-profile.sh` Bash script to accept one label argument and print system info.
-- Added an argument check (`$#`) so the script stops if zero or multiple arguments are passed.
 - Made the script executable and tested it with different arguments.
-- [Add any other parts/exercises you did today]
 
 What worked:
 - Running `./mini-profile.sh "Server Check"` printed the label, hostname, current date, and root filesystem usage cleanly.
 - Testing the script with no arguments triggered the usage error message and exited properly.
-- making file executable chmod +x FILE
+- making file executable chmod +x FILE. I initially typed chmod + mini-profile.sh
 
 What was hard or went wrong:
-- Typo errors. during lab work committed numerous error
+- Typo errors. during lab work committed numerous error like (i)chmod + mini-profile.sh (ii) when file was named FILE instead of hello
 
 Commands I now know:
 - `#!/bin/bash` = tells Linux to run the file using the Bash shell
-- `$#` = counts how many arguments were passed to the script
 - `$1` = grabs the first argument typed after the script name
 - `$0` = the name of the script itself
 - `$(...)` = runs a command inside the parentheses and puts the result into the text
-- `exit 1` = stops the script immediately and signals an error
 - `chmod +x` = gives a script file permission to run as a program
 - `hostname` = shows the name of the machine
 - `df -h / | tail -1` = gets just the data line for root disk space usage in human-readable sizes
