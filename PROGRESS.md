@@ -408,7 +408,7 @@ Score:5/8; 7/8; 8/8
 Next: Making the script check its own arguments with `if`.
 
 ## Week 4, Day 2:
-Hours spent: 4 hrs
+Hours spent: 5 hrs
 
 What I did:
 - Built `svc_check.sh` to check whether a systemd service is running using `systemctl is-active --quiet "$1"`.
@@ -421,7 +421,7 @@ What worked:
 - Running `./portcheck.sh` on ports `22`, `80`, `8080`, `5432`, and `9999` accurately reported which ports were listening (`0`) and not listening (`1`), and saved the summary in `notes.txt`.
 
 What was hard or went wrong:
-- forgetting the trailing space inside `":$1 "`,made numerous erros like port 88 instead of  port 80, --quite should be --quiet, SEVICE_NAME in the Usage line should be SERVICE_NAME
+- forgetting the trailing space inside `":$1 "`,made numerous errors like typed port 88 instead of  port 80, --quite should be --quiet, SEVICE_NAME in the Usage line should be SERVICE_NAME
 - In writing portcheck.sh typo error wrote ss -itn instad of ss -ltn
 
 Commands I now know:
@@ -432,5 +432,5 @@ Commands I now know:
 - `grep -q ":$1 "` = searches quietly for an exact port number followed by a space (so `:80 ` does not match `:8080`)
 - `echo $?` = prints the exit code (`0` for success, `1` for failure) of the immediately preceding command
 
-Score:
-Next:
+Score: 4/6; 6/6
+Next: Week 4 Day 3: next scripting topic
