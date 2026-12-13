@@ -443,6 +443,7 @@ What I did:
 - Built and ran `loop3.sh` using a `while` loop and arithmetic expansion (`$((...))`) to count rounds.
 - Created `ports.txt` using `>` and `>>` and updated `portcheck.sh` with a `while read -r port label` loop to check multiple ports from a file.
 - Tested four one-line loop and pipeline commands in the terminal and saved them to `challenge.txt`.
+- Had to fix ',' and './.' in challenge.sh for it to work
 
 What worked:
 - Running `bash portcheck.sh` read all four lines from `ports.txt` and accurately reported which ports were listening vs. not listening `22` listening; `80` listening, `8080` listening, `9999` not listening .
@@ -462,5 +463,5 @@ Commands I now know:
 - `"$@"` = expands to every argument passed to a script as separate quoted strings (unlike `$#`, which gives the count)
 - `wc -l` = counts the number of lines in a file
 
-Score:
+Score: 4/6 first try, 6/6 second try
 Next: 
