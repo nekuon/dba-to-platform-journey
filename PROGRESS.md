@@ -434,3 +434,32 @@ Commands I now know:
 
 Score: 4/6; 6/6
 Next: Week 4 Day 3: next scripting topic
+
+## Week 4, Day 3:
+Hours spent: 4
+
+What I did:
+- Created the `data/` directory and populated `a.txt`, `b.txt`, and `c.txt` using `>` output redirection.
+- Built and ran `loop3.sh` using a `while` loop and arithmetic expansion (`$((...))`) to count rounds.
+- Created `ports.txt` using `>` and `>>` and updated `portcheck.sh` with a `while read -r port label` loop to check multiple ports from a file.
+- Tested four one-line loop and pipeline commands in the terminal and saved them to `challenge.txt`.
+
+What worked:
+- Running `bash portcheck.sh` read all four lines from `ports.txt` and accurately reported which ports were listening vs. not listening `22` listening; `80` listening, `8080` listening, `9999` not listening .
+- All four one-liners in `challenge.txt` ran cleanly and produced the expected output.
+
+What was hard or went wrong:
+- In `loop3.sh`, had a typo (`rount` instead of `round`) and used `$((count + 1))` instead of `$((count - 1))` on the final line, which printed `done after 5 rounds` instead of `3`.
+- Also on challenge a typo 'we -l' instead of 'wc -l"
+
+Commands I now know:
+- `>` / `>>` = redirects output into a file (`>` overwrites the file; `>>` appends to the end)
+- `for x in ...; do ...; done` = repeats commands once for each item in a list or wildcard match (`data/*.txt`)
+- `while [ condition ]; do ...; done` = repeats commands as long as the test condition stays true
+- `count=$((count + 1))` = arithmetic expansion that adds 1 to a counter variable so a `while` loop eventually finishes
+- `while read -r col1 col2; do ...; done < file` = reads a file line by line and splits each line into variables
+- `"$@"` = expands to every argument passed to a script as separate quoted strings (unlike `$#`, which gives the count)
+- `wc -l` = counts the number of lines in a file
+
+Score:
+Next: 
