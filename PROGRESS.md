@@ -451,6 +451,7 @@ What worked:
 What was hard or went wrong:
 - In `loop3.sh`, had a typo (`rount` instead of `round`) and used `$((count + 1))` instead of `$((count - 1))` on the final line, which printed `done after 5 rounds` instead of `3`.
 - Also on challenge a typo 'we -l' instead of 'wc -l"
+- Add "forgot $ in three scripts" loop2.sh, portcheck.sh and service_check.sh
 
 Commands I now know:
 - `>` / `>>` = redirects output into a file (`>` overwrites the file; `>>` appends to the end)
