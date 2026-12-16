@@ -483,10 +483,11 @@ What worked:
 What was hard or went wrong:
 - Had a minor filename typo (wc -l ticl.log).
 - Accidentally tried executing challenge.txt with Bash instead of leaving it as plain cron syntax.
-- In the process of committing PROGRESS.md in command line
+- crontab -r removed the hourly job and you restored it from a backup
 
 Commands I now know:
-- crontab -l, crontab FILE, crontab -r, systemctl is-active crond, rpm -q cronie, systemctl list-timers --all --no-pager, journalctl -u crond --since "10 minutes ago" --no-pager, cat FILE, wc -l FILE, tail -n 3 FILE, date
+- crontab -l, crontab FILE, crontab -r, systemctl is-active crond, rpm -q cronie, systemctl list-timers --all --no-pager,
+journalctl -u crond --since "10 minutes ago" --no-pager, cat FILE, wc -l FILE, tail -n 3 FILE, date
 
 Score:
 Next: 
