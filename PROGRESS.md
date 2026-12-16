@@ -467,7 +467,7 @@ Score: 4/6 first try, 6/6 second try
 Next: 
 
 
-## Week 4, Day 4:
+## Week 4, Day 4: Cron scheduling (Dec 15, 2026)
 Hours spent: 4.5
 
 What I did:
@@ -477,7 +477,7 @@ What I did:
 - Wrote five custom cron schedules in challenge.txt
 
 What worked:
-- - Built tick.sh and ran it every minute through cron, verified with tick.log and /var/log/cron.
+- Built tick.sh and ran it every minute through cron, verified with tick.log and /var/log/cron.
 - Wrote and checked five custom cron schedules in challenge.txt without installing them.
 - Found my hourly audit job's log in /var/log/cron after the journal had nothing for it.
 
@@ -486,12 +486,12 @@ What was hard or went wrong:
 - Tried to run challenge.txt with Bash instead of leaving it as plain cron text.
 - crontab -r removed my hourly audit job; I restored it from a backup file.
 - The journal had no lines for my own jobs; they were in /var/log/cron.
-- The hourly audit script reports "getenforce: command not found" under cron (PATH problem, still to fix).
+- The getenforce error was fixed by using /usr/sbin/getenforce
 
 Commands I now know:
 - crontab -l, crontab FILE, crontab -r, crontab -l > FILE (save a backup)
 - systemctl is-active crond, rpm -q cronie, systemctl list-timers --all --no-pager
 - journalctl -u crond --since "..." --no-pager
 - sudo grep WORD /var/log/cron, grep, head -n, tail -n, wc -l, date, cat
-Score:
-Next: 
+Score:7/8
+Next: Week 4, Day 5 (systemd timers)getenforce error was fixed by using /usr/sbin/getenforce
