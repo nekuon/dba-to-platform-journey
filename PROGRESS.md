@@ -465,3 +465,28 @@ Commands I now know:
 
 Score: 4/6 first try, 6/6 second try
 Next: 
+
+
+## Week 4, Day 4:
+Hours spent: 4.5
+
+What I did:
+- Learned how cron automates recurring tasks in Linux using the five-field schedule syntax (minute hour day-of-month month day-of-week).
+- Installed a crontab (mycron.txt) to run it every minute, checked crond journal logs.
+- Verified that cronie was installed and crond was active, inspected existing systemd timers, created an executable Bash script (tick.sh)
+- Wrote five custom cron schedules in challenge.txt
+
+What worked:
+- Successfully built and ran tick.sh to append timestamped lines to tick.log every minute via cron and verified execution through journalctl -u crond.
+- Accurately translated and wrote all five custom cron time schedules in challenge.txt without installing them.
+
+What was hard or went wrong:
+- Had a minor filename typo (wc -l ticl.log).
+- Accidentally tried executing challenge.txt with Bash instead of leaving it as plain cron syntax.
+- In the process of committing PROGRESS.md in command line
+
+Commands I now know:
+- crontab -l, crontab FILE, crontab -r, systemctl is-active crond, rpm -q cronie, systemctl list-timers --all --no-pager, journalctl -u crond --since "10 minutes ago" --no-pager, cat FILE, wc -l FILE, tail -n 3 FILE, date
+
+Score:
+Next: 
